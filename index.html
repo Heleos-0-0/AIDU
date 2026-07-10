@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AIDU builds modern, high-performance websites for businesses and companies. Custom web design and development tailored to your brand."
+    />
+    <meta property="og:title" content="AIDU — Websites Built for Business" />
+    <meta property="og:description" content="Custom web design and development for businesses that want to stand out online." />
+    <meta property="og:type" content="website" />
+    <title>AIDU — Websites Built for Business</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a href="#hero" class="skip-link">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="/" class="nav-logo" aria-label="Back to home">
+          <img src="/logo-a.png" alt="AIDU" class="logo-img logo-img--nav-a" width="64" height="48" />
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-bg">
+          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-circuit" aria-hidden="true"></div>
+          <div class="hero-data-columns" aria-hidden="true">
+            <span>01001101</span><span>AI_CORE</span><span>11010110</span>
+            <span>NEURAL</span><span>00101101</span><span>DATA_FLOW</span>
+            <span>10110001</span><span>SYNC</span><span>01101000</span>
+            <span>MODEL_v3</span><span>11001010</span><span>INFER</span>
+          </div>
+          <div class="hero-scanline" aria-hidden="true"></div>
+          <div class="hero-orb hero-orb-1"></div>
+          <div class="hero-orb hero-orb-2"></div>
+          <div class="hero-cursor-orb"></div>
+          <div class="hero-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-intro">
+            <div class="hero-logo-wrap">
+              <img src="/logo.png" alt="AIDU" class="logo-img logo-img--hero" width="320" height="107" />
+            </div>
+            <div class="hero-badge">Web Design & Development Agency</div>
+          </div>
+          <h1 class="hero-title">
+            We build websites that
+            <span class="text-accent">grow your business</span>
+          </h1>
+          <p class="hero-subtitle">
+            AIDU crafts custom, high-performance websites for companies that
+            want to stand out online — from startups to established enterprises.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start Your Project</a>
+            <a href="#work" class="btn btn-secondary">View Our Work</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stats-bar" aria-hidden="true"></div>
+            <div class="stat">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                  <path d="M22 4L12 14.01l-3-3"/>
+                </svg>
+              </div>
+              <span class="stat-value">50+</span>
+              <span class="stat-label">Sites Launched</span>
+            </div>
+            <div class="stat">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <span class="stat-value">98%</span>
+              <span class="stat-label">Client Satisfaction</span>
+            </div>
+            <div class="stat stat--time">
+              <div class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <span class="stat-value">12–6pm</span>
+              <span class="stat-label">Daily Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Key benefits">
+        <div class="trust-strip-edge trust-strip-edge--left" aria-hidden="true"></div>
+        <div class="trust-strip-edge trust-strip-edge--right" aria-hidden="true"></div>
+        <div class="trust-strip-inner">
+          <div class="trust-strip-marquee">
+            <div class="trust-strip-set">
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </span>
+                Custom Design
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                </span>
+                Mobile-First
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </span>
+                SEO Optimised
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                Fast Load Times
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>
+                </span>
+                E-Commerce Ready
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                Ongoing Support
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-preview" id="services">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">What We Do</span>
+            <h2>Everything your business needs online</h2>
+            <p>
+              From landing pages to full e-commerce stores — explore what we offer
+              and how we price fairly for your project.
+            </p>
+          </div>
+          <div class="services-preview-grid">
+            <article class="services-preview-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                </svg>
+              </div>
+              <h3>Custom Web Design</h3>
+              <p>Brand-aligned designs built to convert visitors into customers.</p>
+            </article>
+            <article class="services-preview-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3>Web Development</h3>
+              <p>Fast, secure, mobile-first sites with modern technology.</p>
+            </article>
+            <article class="services-preview-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                  <path d="M3 6h18M16 10a4 4 0 01-8 0" />
+                </svg>
+              </div>
+              <h3>E-Commerce</h3>
+              <p>Online stores with payments, inventory, and seamless checkout.</p>
+            </article>
+          </div>
+          <p class="services-preview-from">Website projects from <strong>£1,000+</strong></p>
+          <div class="services-preview-cta">
+            <a href="/services.html" class="btn btn-primary">View All Services & Pricing</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="process" id="process">
+        <div class="process-bg" aria-hidden="true">
+          <div class="process-circuit"></div>
+          <div class="process-orbs">
+            <span class="process-orb process-orb--1"></span>
+            <span class="process-orb process-orb--2"></span>
+            <span class="process-orb process-orb--3"></span>
+          </div>
+          <canvas id="process-canvas" class="process-canvas"></canvas>
+          <div class="process-scanline"></div>
+          <div class="process-vignette"></div>
+        </div>
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">How We Work</span>
+            <h2>A clear path from idea to launch</h2>
+            <p>
+              Our proven process keeps projects on track and delivers results
+              you'll love.
+            </p>
+          </div>
+          <div class="process-timeline">
+            <div class="process-line" aria-hidden="true"></div>
+            <div class="process-steps" id="process-steps">
+              <button type="button" class="process-step" data-step="discovery" aria-expanded="false" aria-controls="process-panel">
+                <div class="process-step-marker">
+                  <span class="step-number">01</span>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="process-step-body">
+                  <h3>Discovery</h3>
+                  <p>We learn about your business, goals, and audience to shape a strategy that works.</p>
+                </div>
+              </button>
+              <button type="button" class="process-step" data-step="design" aria-expanded="false" aria-controls="process-panel">
+                <div class="process-step-marker">
+                  <span class="step-number">02</span>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="process-step-body">
+                  <h3>Design</h3>
+                  <p>Wireframes and visual mockups bring your vision to life before a single line of code is written.</p>
+                </div>
+              </button>
+              <button type="button" class="process-step" data-step="develop" aria-expanded="false" aria-controls="process-panel">
+                <div class="process-step-marker">
+                  <span class="step-number">03</span>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="process-step-body">
+                  <h3>Develop</h3>
+                  <p>Our developers build your site with clean code, fast load times, and full responsiveness.</p>
+                </div>
+              </button>
+              <button type="button" class="process-step" data-step="launch" aria-expanded="false" aria-controls="process-panel">
+                <div class="process-step-marker">
+                  <span class="step-number">04</span>
+                  <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                      <path d="M22 4L12 14.01l-3-3" />
+                    </svg>
+                  </div>
+                </div>
+                <div class="process-step-body">
+                  <h3>Launch</h3>
+                  <p>We deploy, test across devices, and hand over a site ready to represent your brand.</p>
+                </div>
+              </button>
+            </div>
+
+            <div class="process-panel" id="process-panel" aria-live="polite">
+              <div class="process-panel-track">
+                <div class="process-panel-content" data-panel="discovery">
+                  <div class="process-panel-header">
+                    <span class="process-panel-step">Step 01</span>
+                    <h3>Discovery</h3>
+                    <button type="button" class="process-panel-close" aria-label="Close details">×</button>
+                  </div>
+                  <p class="process-panel-desc">
+                    Every great website starts with understanding. We run a structured discovery
+                    session to uncover your brand voice, target customers, competitors, and project goals.
+                  </p>
+                  <ul class="process-panel-list">
+                    <li>Business & audience research</li>
+                    <li>Competitor and market analysis</li>
+                    <li>Project scope and timeline planning</li>
+                    <li>Feature requirements document</li>
+                  </ul>
+                </div>
+                <div class="process-panel-content" data-panel="design">
+                  <div class="process-panel-header">
+                    <span class="process-panel-step">Step 02</span>
+                    <h3>Design</h3>
+                    <button type="button" class="process-panel-close" aria-label="Close details">×</button>
+                  </div>
+                  <p class="process-panel-desc">
+                    We translate strategy into stunning visuals. You'll review wireframes first,
+                    then full design mockups — with revisions until every detail feels right.
+                  </p>
+                  <ul class="process-panel-list">
+                    <li>Low-fidelity wireframes</li>
+                    <li>High-fidelity UI mockups</li>
+                    <li>Mobile & desktop layouts</li>
+                    <li>Brand-aligned colour and typography</li>
+                  </ul>
+                </div>
+                <div class="process-panel-content" data-panel="develop">
+                  <div class="process-panel-header">
+                    <span class="process-panel-step">Step 03</span>
+                    <h3>Develop</h3>
+                    <button type="button" class="process-panel-close" aria-label="Close details">×</button>
+                  </div>
+                  <p class="process-panel-desc">
+                    Approved designs become a fully functional website. We use modern, reliable
+                    technology to ensure your site is fast, secure, and built to scale.
+                  </p>
+                  <ul class="process-panel-list">
+                    <li>Clean, semantic code</li>
+                    <li>Mobile-first responsive build</li>
+                    <li>SEO & performance optimisation</li>
+                    <li>CMS and third-party integrations</li>
+                  </ul>
+                </div>
+                <div class="process-panel-content" data-panel="launch">
+                  <div class="process-panel-header">
+                    <span class="process-panel-step">Step 04</span>
+                    <h3>Launch</h3>
+                    <button type="button" class="process-panel-close" aria-label="Close details">×</button>
+                  </div>
+                  <p class="process-panel-desc">
+                    Before go-live, we rigorously test across browsers and devices. Once launched,
+                    we provide training and documentation so you're confident managing your new site.
+                  </p>
+                  <ul class="process-panel-list">
+                    <li>Cross-browser & device testing</li>
+                    <li>Domain & hosting setup</li>
+                    <li>Analytics and tracking configured</li>
+                    <li>Post-launch support & handover</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Our Work</span>
+            <h2>Sites we've built for businesses like yours</h2>
+            <p>
+              Real projects, real results — helping companies establish a
+              powerful online presence.
+            </p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <div class="work-preview work-preview-1">
+                <div class="work-browser">
+                  <div class="work-browser-bar">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="work-browser-content">
+                    <div class="work-mock-line work-mock-line--lg"></div>
+                    <div class="work-mock-line"></div>
+                    <div class="work-mock-line work-mock-line--sm"></div>
+                  </div>
+                </div>
+                <span class="work-tag">Restaurant</span>
+              </div>
+              <div class="work-info">
+                <h3>Bella Vista Bistro</h3>
+                <p>Menu, reservations, and online ordering for a local restaurant chain.</p>
+                <div class="work-meta">
+                  <span>+40% bookings</span>
+                  <span class="work-link">Case study →</span>
+                </div>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-preview work-preview-2">
+                <div class="work-browser">
+                  <div class="work-browser-bar">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="work-browser-content">
+                    <div class="work-mock-chart"></div>
+                    <div class="work-mock-line"></div>
+                    <div class="work-mock-line work-mock-line--sm"></div>
+                  </div>
+                </div>
+                <span class="work-tag">SaaS</span>
+              </div>
+              <div class="work-info">
+                <h3>FlowMetrics</h3>
+                <p>Marketing site and product dashboard for a B2B analytics platform.</p>
+                <div class="work-meta">
+                  <span>2.1s load time</span>
+                  <span class="work-link">Case study →</span>
+                </div>
+              </div>
+            </article>
+            <article class="work-card">
+              <div class="work-preview work-preview-3">
+                <div class="work-browser">
+                  <div class="work-browser-bar">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="work-browser-content">
+                    <div class="work-mock-grid">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="work-mock-line work-mock-line--sm"></div>
+                  </div>
+                </div>
+                <span class="work-tag">Retail</span>
+              </div>
+              <div class="work-info">
+                <h3>Urban Threads</h3>
+                <p>Full e-commerce experience with 2,000+ products and custom checkout.</p>
+                <div class="work-meta">
+                  <span>2,000+ SKUs</span>
+                  <span class="work-link">Case study →</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="container">
+          <div class="cta-card">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <div class="cta-content">
+              <span class="section-tag">Contact Us</span>
+              <h2>
+                Ready to take your website to the
+                <span class="text-accent">next level</span>?
+              </h2>
+              <p>
+                Share your vision with us and we'll craft a website that elevates
+                your brand. Free consultation — support available 12pm–6pm daily,
+                with out-of-hours replies when we can.
+              </p>
+              <ul class="cta-features">
+                <li>
+                  <span class="cta-feature-icon">✓</span>
+                  Free project consultation
+                </li>
+                <li>
+                  <span class="cta-feature-icon">✓</span>
+                  Custom design tailored to your brand
+                </li>
+                <li>
+                  <span class="cta-feature-icon">✓</span>
+                  Support 12pm–6pm, 7 days a week
+                </li>
+              </ul>
+            </div>
+            <div class="contact-form-wrap">
+              <form class="contact-form" id="contact-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="company">Company</label>
+                  <input type="text" id="company" name="company" placeholder="Your company name" />
+                </div>
+                <div class="form-group">
+                  <label for="message">Project Details</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Tell us about your website goals..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-submit">
+                  Send Message
+                  <span class="btn-arrow">→</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="/logo.png" alt="AIDU" class="logo-img logo-img--footer" width="160" height="53" />
+            <p>Building websites that help businesses thrive online.</p>
+          </div>
+          <div class="footer-columns">
+            <div class="footer-col">
+              <h4>Navigate</h4>
+              <a href="/services.html">Services</a>
+              <a href="#process">Process</a>
+              <a href="#work">Work</a>
+              <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+              <h4>Get in touch</h4>
+              <a href="mailto:hello@aidu.website">hello@aidu.website</a>
+              <a href="#contact">Free consultation</a>
+              <span class="footer-note">Support 12pm–6pm daily</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; 2026 AIDU. All rights reserved.</p>
+          <p class="footer-tagline">Designed & built in the UK</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
