@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="AIDU staff dashboard" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Staff Dashboard — AIDU</title>
+    <link rel="icon" type="image/png" href="/logo-a.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="staff-page">
+    <div class="staff-page-bg" aria-hidden="true">
+      <canvas id="staff-canvas"></canvas>
+      <div class="staff-page-aurora staff-page-aurora--1"></div>
+      <div class="staff-page-aurora staff-page-aurora--2"></div>
+      <div class="staff-page-aurora staff-page-aurora--3"></div>
+      <div class="staff-page-vignette"></div>
+    </div>
+
+    <header class="header scrolled staff-header" id="header">
+      <nav class="nav container">
+        <a href="/staff.html" class="nav-logo staff-nav-brand" aria-label="Staff dashboard">
+          <img src="/logo-a.png" alt="AIDU" class="logo-img logo-img--nav-a" width="64" height="48" />
+          <span class="staff-nav-badge">Staff Portal</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="/">Public Site</a></li>
+          <li>
+            <button type="button" class="btn btn-secondary staff-logout-btn" id="staff-logout">
+              Log Out
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="staff-main">
+      <div class="container staff-dashboard">
+        <section class="staff-hero reveal">
+          <div class="staff-hero-content">
+            <span class="section-tag" id="staff-greeting">Welcome</span>
+            <h1 id="staff-welcome">Welcome back</h1>
+            <p class="staff-hero-subtitle">
+              You're signed in to the AIDU staff area as
+              <strong id="staff-user-email"></strong>.
+            </p>
+          </div>
+          <div class="staff-status-card" aria-label="Session status">
+            <span class="staff-status-dot" aria-hidden="true"></span>
+            <div>
+              <span class="staff-status-label">Session active</span>
+              <span class="staff-status-time" id="staff-login-time"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="staff-section staff-panel">
+          <div class="staff-section-header">
+            <span class="staff-section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M13 2L3 14h9l-1 8 11-12h-9l1-8z" />
+              </svg>
+            </span>
+            <div>
+              <h2>Quick actions</h2>
+              <p>Jump straight to the pages and tools you need.</p>
+            </div>
+          </div>
+          <div class="staff-actions-grid">
+            <a href="/" class="staff-action-card">
+              <span class="staff-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z" />
+                </svg>
+              </span>
+              <h3>Public website</h3>
+              <p>View the live AIDU homepage and check how it looks for visitors.</p>
+              <span class="staff-action-link">Open homepage <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a href="/services.html" class="staff-action-card">
+              <span class="staff-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </span>
+              <h3>Services page</h3>
+              <p>Review offerings, pricing copy, and service descriptions.</p>
+              <span class="staff-action-link">View services <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a href="#consultations" class="staff-action-card">
+              <span class="staff-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 6h16M4 12h10M4 18h14" />
+                  <circle cx="19" cy="18" r="2" />
+                </svg>
+              </span>
+              <h3>Contact consultations</h3>
+              <p>View customer enquiries, contact details, and project briefs.</p>
+              <span class="staff-action-link">View enquiries <span aria-hidden="true">→</span></span>
+            </a>
+
+            <button type="button" class="staff-action-card" id="open-portfolio-modal">
+              <span class="staff-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 9h18" />
+                </svg>
+              </span>
+              <h3>Our work</h3>
+              <p>Add portfolio projects that appear on the Our Work page.</p>
+              <span class="staff-action-link">Manage work <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="staff-section staff-panel" id="consultations">
+          <div class="staff-section-header">
+            <span class="staff-section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 6h16M4 12h10M4 18h14" />
+                <circle cx="19" cy="18" r="2" />
+              </svg>
+            </span>
+            <div>
+              <h2>Contact consultations</h2>
+              <p>Customer enquiries from the website contact form.</p>
+            </div>
+          </div>
+          <div id="consultations-status" class="consultations-status" hidden></div>
+          <div id="consultations-list" class="consultations-grid" aria-live="polite"></div>
+        </section>
+
+        <div class="staff-bottom-grid">
+          <section class="staff-account-panel">
+            <h2>Your account</h2>
+            <dl class="staff-account-list">
+              <div class="staff-account-row">
+                <dt>Name</dt>
+                <dd id="staff-display-name">—</dd>
+              </div>
+              <div class="staff-account-row">
+                <dt>Email</dt>
+                <dd id="staff-account-email">—</dd>
+              </div>
+              <div class="staff-account-row">
+                <dt>Role</dt>
+                <dd>Staff</dd>
+              </div>
+              <div class="staff-account-row">
+                <dt>Member since</dt>
+                <dd id="staff-member-since">—</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="staff-notice">
+            <span class="staff-notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5M12 16h.01" />
+              </svg>
+            </span>
+            <div>
+              <h2>Staff access only</h2>
+              <p>
+                This area is for authorised AIDU team members. New accounts are created in
+                Supabase by an admin — there is no public sign-up on the website.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="portfolio-modal" id="portfolio-modal" hidden aria-hidden="true">
+      <div class="portfolio-modal-overlay" data-portfolio-close tabindex="-1"></div>
+      <div
+        class="portfolio-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="portfolio-modal-title"
+      >
+        <div class="portfolio-modal-glow" aria-hidden="true"></div>
+        <header class="portfolio-modal-header">
+          <div class="portfolio-modal-header-text">
+            <span class="section-tag">Portfolio</span>
+            <h2 id="portfolio-modal-title">Our work</h2>
+            <p>Add projects with images, titles, and links — they appear on the public Our Work page.</p>
+          </div>
+          <div class="portfolio-modal-header-actions">
+            <a href="/our-work.html" class="portfolio-modal-preview" target="_blank" rel="noopener noreferrer">
+              View live page
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="portfolio-modal-close" data-portfolio-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="portfolio-modal-body">
+          <form class="portfolio-form" id="portfolio-form">
+            <div class="portfolio-form-section">
+              <h3 class="portfolio-form-heading">
+                <span class="portfolio-form-heading-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+                Add new project
+              </h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="portfolio-title">Project title</label>
+                  <input type="text" id="portfolio-title" name="title" placeholder="e.g. Bella Vista Bistro" required />
+                </div>
+                <div class="form-group">
+                  <label for="portfolio-tag">Category tag</label>
+                  <input type="text" id="portfolio-tag" name="tag" placeholder="e.g. Restaurant, SaaS, Retail" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="portfolio-description">Description</label>
+                <textarea id="portfolio-description" name="description" rows="3" placeholder="Short summary of what you built..." required></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="portfolio-url">Project link</label>
+                  <input type="url" id="portfolio-url" name="projectUrl" placeholder="https://example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="portfolio-highlight">Highlight stat</label>
+                  <input type="text" id="portfolio-highlight" name="highlight" placeholder="e.g. +40% bookings" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="portfolio-image">Project image</label>
+                <label class="portfolio-file-drop" for="portfolio-image">
+                  <span class="portfolio-file-drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M12 16V4m0 0l-4 4m4-4l4 4" />
+                      <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                    </svg>
+                  </span>
+                  <span class="portfolio-file-drop-title">Drop an image here or click to browse</span>
+                  <span class="portfolio-file-drop-name" id="portfolio-file-name">No file chosen</span>
+                  <span class="portfolio-file-drop-hint">JPG, PNG, or WebP — max 5 MB</span>
+                </label>
+                <input type="file" id="portfolio-image" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required hidden />
+              </div>
+            </div>
+            <p class="portfolio-form-feedback" id="portfolio-form-feedback" hidden></p>
+            <div class="portfolio-form-actions">
+              <button type="submit" class="btn btn-primary" id="portfolio-submit">
+                Publish to website
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="portfolio-modal-divider">
+            <span>Published projects</span>
+          </div>
+
+          <div id="portfolio-status" class="portfolio-modal-status" hidden></div>
+          <div id="portfolio-list" class="portfolio-manage-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/staff.js"></script>
+  </body>
+</html>

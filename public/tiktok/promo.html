@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>AIDU TikTok Promo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      font-family: Inter, system-ui, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    .promo {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 209, 178, 0.15), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 90% 80%, rgba(0, 120, 100, 0.1), transparent),
+        #040608;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 209, 178, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 209, 178, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+      animation: gridDrift 20s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(48px, 48px); }
+    }
+
+    .bg-glow {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 209, 178, 0.12), transparent 70%);
+      filter: blur(40px);
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 64px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px) scale(0.96);
+    }
+
+    .scene.active {
+      animation: sceneIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                 sceneOut 0.6s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    }
+
+    @keyframes sceneIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes sceneOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-24px) scale(0.98); }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 22px;
+      margin-bottom: 28px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #00d1b2;
+      background: rgba(0, 209, 178, 0.1);
+      border: 1px solid rgba(0, 209, 178, 0.3);
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    h1 .accent { color: #00d1b2; }
+
+    .subtitle {
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 880px;
+    }
+
+    .logo-wrap {
+      margin-bottom: 36px;
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    .logo-wrap img {
+      width: 280px;
+      height: auto;
+      filter: drop-shadow(0 12px 40px rgba(0, 209, 178, 0.35));
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 40px;
+    }
+
+    .service-pill {
+      padding: 28px 24px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 209, 178, 0.2);
+      border-radius: 20px;
+      font-size: 28px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .service-pill span {
+      display: block;
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-box {
+      padding: 28px 36px;
+      background: rgba(0, 209, 178, 0.08);
+      border: 1px solid rgba(0, 209, 178, 0.25);
+      border-radius: 18px;
+      min-width: 240px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 48px;
+      font-weight: 800;
+      color: #00d1b2;
+      margin-bottom: 6px;
+    }
+
+    .stat-box em {
+      font-style: normal;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .cta-url {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 22px 48px;
+      font-size: 36px;
+      font-weight: 700;
+      color: #000;
+      background: #00d1b2;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: 26px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .check-list {
+      list-style: none;
+      text-align: left;
+      max-width: 820px;
+      margin-top: 36px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .check-list li::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: rgba(0, 209, 178, 0.15);
+      border: 1px solid rgba(0, 209, 178, 0.35);
+      border-radius: 50%;
+      color: #00d1b2;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #00d1b2;
+      width: 0;
+      z-index: 10;
+      box-shadow: 0 0 12px rgba(0, 209, 178, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="promo" id="promo">
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="progress" id="progress"></div>
+
+    <section class="scene" data-start="0" data-end="4000">
+      <span class="tag">Stop scrolling</span>
+      <h1>Your business deserves a website that <span class="accent">actually works</span></h1>
+      <p class="subtitle">Not a template. Not a DIY drag-and-drop. A custom site built to grow your business.</p>
+    </section>
+
+    <section class="scene" data-start="4000" data-end="8000">
+      <div class="logo-wrap">
+        <img src="/logo.png" alt="AIDU" width="280" height="93" />
+      </div>
+      <span class="tag">Web Design & Development</span>
+      <h1>We're <span class="accent">AIDU</span></h1>
+      <p class="subtitle">We build modern, high-performance websites for businesses that want to stand out online.</p>
+    </section>
+
+    <section class="scene" data-start="8000" data-end="12000">
+      <span class="tag">What we do</span>
+      <h1>End-to-end <span class="accent">web solutions</span></h1>
+      <div class="services">
+        <div class="service-pill">Web Design<span>Brand-aligned UI & mockups</span></div>
+        <div class="service-pill">Development<span>Fast, secure, mobile-first</span></div>
+        <div class="service-pill">E-Commerce<span>Payments & checkout flows</span></div>
+        <div class="service-pill">Maintenance<span>Updates & daily support</span></div>
+      </div>
+    </section>
+
+    <section class="scene" data-start="12000" data-end="16000">
+      <span class="tag">Why choose us</span>
+      <h1>Built for <span class="accent">your brand</span></h1>
+      <ul class="check-list">
+        <li>Custom design — no cookie-cutter templates</li>
+        <li>Mobile-first & lightning fast</li>
+        <li>Free consultation before any work starts</li>
+        <li>Support 12pm–6pm, 7 days a week</li>
+      </ul>
+    </section>
+
+    <section class="scene" data-start="16000" data-end="20000">
+      <span class="tag">Fair pricing</span>
+      <h1>Projects from <span class="accent">£1,000+</span></h1>
+      <p class="subtitle">Every quote is tailored to your project — no hidden fees, no surprises. You know exactly what you're paying for.</p>
+      <div class="stats">
+        <div class="stat-box">
+          <strong>98%</strong>
+          <em>Client satisfaction</em>
+        </div>
+        <div class="stat-box">
+          <strong>Free</strong>
+          <em>Project consultation</em>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-start="20000" data-end="28000">
+      <span class="tag">Get started</span>
+      <h1>Ready to take your business <span class="accent">online?</span></h1>
+      <p class="subtitle">DM us or visit our site for a free quote. Let's build something great.</p>
+      <div class="cta-url">aiduwebsite.org</div>
+      <p class="cta-note">Link in bio · Free consultation</p>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL_MS = 28000;
+    const scenes = [...document.querySelectorAll('.scene')];
+    const progress = document.getElementById('progress');
+    let startTime = null;
+    let currentScene = -1;
+
+    function setScene(elapsed) {
+      progress.style.width = `${(elapsed / TOTAL_MS) * 100}%`;
+
+      const idx = scenes.findIndex((s) => {
+        const start = Number(s.dataset.start);
+        const end = Number(s.dataset.end);
+        return elapsed >= start && elapsed < end;
+      });
+
+      if (idx !== currentScene) {
+        scenes.forEach((s, i) => {
+          s.classList.remove('active');
+          s.style.animation = 'none';
+          s.style.opacity = i < idx ? '0' : '0';
+        });
+
+        if (idx >= 0) {
+          const scene = scenes[idx];
+          const start = Number(scene.dataset.start);
+          const end = Number(scene.dataset.end);
+          const duration = end - start;
+          const fadeOut = 600;
+          const fadeIn = 700;
+          const hold = duration - fadeIn - fadeOut;
+
+          scene.style.animation = `sceneIn ${fadeIn}ms cubic-bezier(0.22, 1, 0.36, 1) forwards, sceneOut ${fadeOut}ms cubic-bezier(0.55, 0, 1, 0.45) ${fadeIn + hold}ms forwards`;
+          scene.classList.add('active');
+        }
+
+        currentScene = idx;
+      }
+    }
+
+    function tick(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      setScene(elapsed % TOTAL_MS);
+      requestAnimationFrame(tick);
+    }
+
+    window.PROMO_READY = new Promise((resolve) => {
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          requestAnimationFrame(tick);
+          setTimeout(resolve, 500);
+        });
+      } else {
+        requestAnimationFrame(tick);
+        setTimeout(resolve, 1000);
+      }
+    });
+
+    window.getPromoElapsed = () => performance.now();
+  </script>
+</body>
+</html>

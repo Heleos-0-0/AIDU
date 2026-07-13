@@ -11,6 +11,10 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         services: resolve(__dirname, 'services.html'),
+        ourWork: resolve(__dirname, 'our-work.html'),
+        login: resolve(__dirname, 'login.html'),
+        resetPassword: resolve(__dirname, 'reset-password.html'),
+        staff: resolve(__dirname, 'staff.html'),
       },
     },
   },

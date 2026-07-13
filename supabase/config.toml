@@ -1,0 +1,5 @@
+# Supabase project config — used by CLI deploy
+project_id = "opbcfjpzgltgtiqpjerx"
+
+[functions.send-consultation-update]
+verify_jwt = true

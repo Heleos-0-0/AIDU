@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="AIDU services and pricing — custom web design, development, e-commerce, and ongoing support for businesses."
@@ -11,7 +11,7 @@
     <meta property="og:description" content="Custom web design, development, e-commerce, and maintenance — priced fairly for your project." />
     <meta property="og:type" content="website" />
     <title>Services & Pricing — AIDU</title>
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo-a.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,8 +20,13 @@
     />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="services-page">
     <a href="#page-hero" class="skip-link">Skip to content</a>
+    <div class="services-page-bg" aria-hidden="true">
+      <canvas id="services-canvas"></canvas>
+      <div class="services-page-hex"></div>
+      <div class="services-page-scan"></div>
+    </div>
     <div class="scroll-progress" aria-hidden="true"></div>
     <header class="header" id="header">
       <nav class="nav container">
@@ -36,19 +41,15 @@
         <ul class="nav-links">
           <li><a href="/services.html" class="nav-active">Services</a></li>
           <li><a href="/#process">Process</a></li>
-          <li><a href="/#work">Work</a></li>
+          <li><a href="/our-work.html">Our Work</a></li>
           <li><a href="/#contact" class="nav-cta">Get in Touch</a></li>
         </ul>
       </nav>
     </header>
 
-    <main>
+    <main class="services-page-main">
       <section class="page-hero" id="page-hero">
-        <div class="page-hero-bg" aria-hidden="true">
-          <div class="page-hero-grid"></div>
-          <div class="page-hero-orb page-hero-orb--1"></div>
-          <div class="page-hero-orb page-hero-orb--2"></div>
-        </div>
+        <div class="page-hero-bg" aria-hidden="true"></div>
         <div class="container page-hero-content">
           <span class="section-tag">Services & Pricing</span>
           <h1>Services built around your <span class="text-accent">business</span></h1>
@@ -176,18 +177,19 @@
           <div class="footer-brand">
             <img src="/logo.png" alt="AIDU" class="logo-img logo-img--footer" width="160" height="53" />
             <p>Building websites that help businesses thrive online.</p>
+            <a href="/login.html" class="footer-staff-login">Staff Login</a>
           </div>
           <div class="footer-columns">
             <div class="footer-col">
               <h4>Navigate</h4>
               <a href="/services.html">Services</a>
               <a href="/#process">Process</a>
-              <a href="/#work">Work</a>
+              <a href="/our-work.html">Our Work</a>
               <a href="/#contact">Contact</a>
             </div>
             <div class="footer-col">
               <h4>Get in touch</h4>
-              <a href="mailto:hello@aidu.website">hello@aidu.website</a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=AiDu%40info.org" class="gmail-compose-link" target="_blank" rel="noopener noreferrer">AiDu@info.org</a>
               <a href="/#contact">Free consultation</a>
               <span class="footer-note">Support 12pm–6pm daily</span>
             </div>

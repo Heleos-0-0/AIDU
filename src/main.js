@@ -1,13 +1,28 @@
-if (document.getElementById('hero-canvas')) {
-  import('./hero-background.js');
-}
+import { MAINTENANCE_MODE } from './maintenance-mode.js';
+import './maintenance-screen.js';
+import { submitContactConsultation } from './contact-form.js';
+import { requestHumanVerification } from './human-verify.js';
 
-if (document.getElementById('process-canvas')) {
-  import('./process-background.js');
-}
+if (!MAINTENANCE_MODE) {
+  if (document.getElementById('hero-canvas')) {
+    import('./hero-background.js');
+  }
 
-import './process-steps.js';
-import './help-bot.js';
+  if (document.getElementById('process-canvas')) {
+    import('./process-background.js');
+  }
+
+  if (document.getElementById('services-canvas')) {
+    import('./services-background.js');
+  }
+
+  import('./process-steps.js');
+  import('./help-bot.js');
+  import('./staff-auth.js').then(({ setupStaffLoginLinks }) => setupStaffLoginLinks());
+
+  if (document.querySelector('[data-work-grid]')) {
+    import('./work-portfolio.js');
+  }
 
 const header = document.getElementById('header');
 const navToggle = document.querySelector('.nav-toggle');
@@ -61,28 +76,76 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 });
 
 if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const originalHtml = submitBtn.innerHTML;
+
+    const formData = new FormData(contactForm);
+    const name = formData.get('name')?.toString().trim() || '';
+    const email = formData.get('email')?.toString().trim() || '';
+    const company = formData.get('company')?.toString().trim() || '';
+    const message = formData.get('message')?.toString().trim() || '';
+
+    try {
+      await requestHumanVerification({
+        subtitle: 'Complete this quick check so we know you\'re a real person before sending your message.',
+        confirmText: 'Send message',
+      });
+    } catch {
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<span class="btn-spinner"></span> Sending...';
 
-    const formData = new FormData(contactForm);
-    const name = formData.get('name');
+    const result = await submitContactConsultation({ name, email, company, message });
 
-    setTimeout(() => {
-      contactForm.innerHTML = `
-        <div class="form-success reveal visible">
-          <div class="form-success-icon">✓</div>
-          <h3>Thanks, ${name}!</h3>
-          <p>We've received your message and will get back to you as soon as we can — support is available 12pm–6pm daily.</p>
-        </div>
-      `;
-    }, 800);
+    if (result.error) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHtml;
+      const existingError = contactForm.querySelector('.contact-form-error');
+      if (existingError) existingError.remove();
+      const errorNote = document.createElement('p');
+      errorNote.className = 'login-message login-error contact-form-error';
+      errorNote.textContent = 'Could not send your message right now. Please email AiDu@info.org directly.';
+      contactForm.appendChild(errorNote);
+      return;
+    }
+
+    contactForm.innerHTML = `
+      <div class="form-success reveal visible">
+        <div class="form-success-icon">✓</div>
+        <h3>Thanks, ${name}!</h3>
+        <p>We've received your message and will get back to you as soon as we can — support is available 12pm–6pm daily.</p>
+      </div>
+    `;
   });
 }
+
+function setupGmailComposeLinks() {
+  document.querySelectorAll('.gmail-compose-link').forEach((link) => {
+    link.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const gmailUrl = link.getAttribute('href');
+      if (!gmailUrl) return;
+
+      try {
+        await requestHumanVerification({
+          subtitle: 'Complete this quick check before opening email — it helps us block bots.',
+          confirmText: 'Open email',
+        });
+      } catch {
+        return;
+      }
+
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    });
+  });
+}
+
+setupGmailComposeLinks();
 
 function animateCounter(el, target, suffix = '') {
   const duration = 1800;
@@ -147,6 +210,8 @@ const revealSelectors = [
   '.cta-card',
   '.stat',
   '.services-preview-card',
+  '.work-teaser',
+  '.work-page-cta-card',
   '.page-hero-content',
   '.footer-top',
   '.trust-strip',
@@ -206,7 +271,43 @@ document.querySelectorAll('.btn').forEach((btn) => {
   });
 });
 
+document.addEventListener('work-portfolio:loaded', (event) => {
+  const grid = event.detail?.grid;
+  if (!grid || grid.id === 'work-grid-preview') return;
+
+  grid.querySelectorAll('.work-card').forEach((card) => {
+    if (card.querySelector('a.work-card-link')) return;
+    card.style.cursor = 'default';
+  });
+});
+
+const homepageWorkGrid = document.getElementById('work-grid-preview');
+if (homepageWorkGrid) {
+  document.addEventListener('work-portfolio:loaded', (event) => {
+    if (event.detail?.grid !== homepageWorkGrid) return;
+
+    homepageWorkGrid.querySelectorAll('.work-card').forEach((card) => {
+      if (card.dataset.previewBound) return;
+      card.dataset.previewBound = 'true';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        window.location.href = '/our-work.html';
+      });
+    });
+  });
+
+  homepageWorkGrid.querySelectorAll('.work-card').forEach((card) => {
+    card.dataset.previewBound = 'true';
+    card.addEventListener('click', () => {
+      window.location.href = '/our-work.html';
+    });
+  });
+}
+
 document.querySelectorAll('.work-card').forEach((card) => {
+  if (homepageWorkGrid?.contains(card)) return;
+  if (document.getElementById('work-grid')?.contains(card)) return;
+
   card.addEventListener('click', () => {
     const contact = document.getElementById('contact');
     if (!contact) return;
@@ -237,5 +338,6 @@ function setupTrustStrip() {
   marquee.style.setProperty('--marquee-step', `-${100 / setCount}%`);
 }
 
-setupTrustStrip();
-window.addEventListener('resize', setupTrustStrip);
+  setupTrustStrip();
+  window.addEventListener('resize', setupTrustStrip);
+}

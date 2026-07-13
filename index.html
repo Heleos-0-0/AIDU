@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="AIDU builds modern, high-performance websites for businesses and companies. Custom web design and development tailored to your brand."
@@ -11,7 +11,7 @@
     <meta property="og:description" content="Custom web design and development for businesses that want to stand out online." />
     <meta property="og:type" content="website" />
     <title>AIDU — Websites Built for Business</title>
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" href="/logo-a.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,7 +36,7 @@
         <ul class="nav-links">
           <li><a href="/services.html">Services</a></li>
           <li><a href="#process">Process</a></li>
-          <li><a href="#work">Work</a></li>
+          <li><a href="/our-work.html">Our Work</a></li>
           <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
         </ul>
       </nav>
@@ -76,20 +76,10 @@
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">Start Your Project</a>
-            <a href="#work" class="btn btn-secondary">View Our Work</a>
+            <a href="/our-work.html" class="btn btn-secondary">View Our Work</a>
           </div>
           <div class="hero-stats">
             <div class="hero-stats-bar" aria-hidden="true"></div>
-            <div class="stat">
-              <div class="stat-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
-                  <path d="M22 4L12 14.01l-3-3"/>
-                </svg>
-              </div>
-              <span class="stat-value">50+</span>
-              <span class="stat-label">Sites Launched</span>
-            </div>
             <div class="stat">
               <div class="stat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -369,18 +359,18 @@
         </div>
       </section>
 
-      <section class="work" id="work">
+      <section class="work-teaser" id="work">
         <div class="container">
           <div class="section-header">
             <span class="section-tag">Our Work</span>
             <h2>Sites we've built for businesses like yours</h2>
             <p>
-              Real projects, real results — helping companies establish a
-              powerful online presence.
+              Real projects, real results — a selection of websites we've crafted
+              for companies across industries.
             </p>
           </div>
-          <div class="work-grid">
-            <article class="work-card">
+          <div class="work-grid work-teaser-grid" id="work-grid-preview" data-work-grid data-work-limit="3" aria-live="polite">
+            <article class="work-card reveal visible">
               <div class="work-preview work-preview-1">
                 <div class="work-browser">
                   <div class="work-browser-bar">
@@ -403,7 +393,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card">
+            <article class="work-card reveal visible">
               <div class="work-preview work-preview-2">
                 <div class="work-browser">
                   <div class="work-browser-bar">
@@ -426,7 +416,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card">
+            <article class="work-card reveal visible">
               <div class="work-preview work-preview-3">
                 <div class="work-browser">
                   <div class="work-browser-bar">
@@ -450,6 +440,9 @@
                 </div>
               </div>
             </article>
+          </div>
+          <div class="work-teaser-cta">
+            <a href="/our-work.html" class="btn btn-primary">View All Our Work</a>
           </div>
         </div>
       </section>
@@ -527,18 +520,19 @@
           <div class="footer-brand">
             <img src="/logo.png" alt="AIDU" class="logo-img logo-img--footer" width="160" height="53" />
             <p>Building websites that help businesses thrive online.</p>
+            <a href="/login.html" class="footer-staff-login">Staff Login</a>
           </div>
           <div class="footer-columns">
             <div class="footer-col">
               <h4>Navigate</h4>
               <a href="/services.html">Services</a>
               <a href="#process">Process</a>
-              <a href="#work">Work</a>
+              <a href="/our-work.html">Our Work</a>
               <a href="#contact">Contact</a>
             </div>
             <div class="footer-col">
               <h4>Get in touch</h4>
-              <a href="mailto:hello@aidu.website">hello@aidu.website</a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=AiDu%40info.org" class="gmail-compose-link" target="_blank" rel="noopener noreferrer">AiDu@info.org</a>
               <a href="#contact">Free consultation</a>
               <span class="footer-note">Support 12pm–6pm daily</span>
             </div>

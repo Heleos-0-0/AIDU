@@ -161,7 +161,7 @@ const replies = [
   },
   {
     match: /contact|email|reach|talk|speak|touch/i,
-    text: 'You can reach us through the contact form on our homepage. Support is available 12pm–6pm every day — we may still reply outside those hours when we can.',
+    text: 'You can reach us at AiDu@info.org or through the contact form on our homepage. Support is available 12pm–6pm every day — we may still reply outside those hours when we can.',
   },
   {
     match: /support hours|what time|when are you|opening hours|out of hours/i,

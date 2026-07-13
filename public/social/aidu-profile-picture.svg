@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <rect width="1080" height="1080" fill="#000000"/>
+
+  <!-- AIDU mark: white A frame -->
+  <path
+    fill="#FFFFFF"
+    d="M540 210
+       L835 820
+       H735
+       L540 395
+       L345 820
+       H245
+       Z"
+  />
+
+  <!-- Teal upward arrow -->
+  <path
+    fill="#00D1B2"
+    d="M540 545
+       L455 760
+       H505
+       V820
+       H575
+       V760
+       H625
+       Z"
+  />
+</svg>

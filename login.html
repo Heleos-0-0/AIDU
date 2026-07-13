@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="AIDU staff login" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Staff Login — AIDU</title>
+    <link rel="icon" type="image/png" href="/logo-a.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="login-page">
+    <div class="login-page-bg" aria-hidden="true">
+      <div class="login-page-grid"></div>
+      <div class="login-page-glow"></div>
+    </div>
+
+    <main class="login-main">
+      <div class="login-shell">
+        <div class="login-bot" id="login-bot" aria-hidden="true">
+          <svg class="login-bot-svg" viewBox="0 0 88 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="loginBotBodyGrad" x1="20" y1="40" x2="68" y2="78" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00e8c6"/>
+                <stop offset="1" stop-color="#009e88"/>
+              </linearGradient>
+              <linearGradient id="loginBotHeadGrad" x1="28" y1="6" x2="60" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00f5d4"/>
+                <stop offset="1" stop-color="#00c9ae"/>
+              </linearGradient>
+              <linearGradient id="loginBotScreenGrad" x1="30" y1="48" x2="58" y2="66" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#003d35" stop-opacity="0.9"/>
+                <stop offset="1" stop-color="#001a16"/>
+              </linearGradient>
+              <radialGradient id="loginBotGlowGrad" cx="44" cy="88" r="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00d1b2" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#00d1b2" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="loginBotChestClip">
+                <rect x="30" y="50" width="28" height="18" rx="4"/>
+              </clipPath>
+            </defs>
+            <ellipse cx="44" cy="92" rx="30" ry="5" fill="url(#loginBotGlowGrad)"/>
+            <rect x="20" y="42" width="48" height="40" rx="12" fill="url(#loginBotBodyGrad)"/>
+            <rect x="20" y="42" width="48" height="40" rx="12" stroke="#00f0d0" stroke-width="1.5" stroke-opacity="0.6"/>
+            <rect x="30" y="50" width="28" height="18" rx="4" fill="url(#loginBotScreenGrad)"/>
+            <image href="/logo-a.png" x="33" y="52" width="22" height="14" clip-path="url(#loginBotChestClip)" preserveAspectRatio="xMidYMid meet"/>
+            <rect x="14" y="52" width="9" height="20" rx="4.5" fill="#00d1b2"/>
+            <rect x="65" y="52" width="9" height="20" rx="4.5" fill="#00d1b2"/>
+            <rect x="26" y="80" width="12" height="10" rx="4" fill="#007a6a"/>
+            <rect x="50" y="80" width="12" height="10" rx="4" fill="#007a6a"/>
+            <rect x="28" y="6" width="32" height="38" rx="15" fill="url(#loginBotHeadGrad)"/>
+            <rect x="28" y="6" width="32" height="38" rx="15" stroke="#00f0d0" stroke-width="1.5" stroke-opacity="0.7"/>
+            <line x1="44" y1="6" x2="44" y2="0" stroke="#00f0d0" stroke-width="2" stroke-linecap="round"/>
+            <circle class="login-bot-antenna" cx="44" cy="0" r="3.5" fill="#00f0d0"/>
+            <circle cx="36" cy="22" r="5.5" fill="#0a1a18"/>
+            <circle cx="52" cy="22" r="5.5" fill="#0a1a18"/>
+            <path d="M36 31 Q44 36 52 31" stroke="#0a1a18" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <rect x="34" y="44" width="20" height="3" rx="1.5" fill="#00f0d0" opacity="0.4"/>
+            <g class="login-bot-pupil" data-cx="36" data-cy="22">
+              <circle cx="0" cy="0" r="2" fill="#fff"/>
+            </g>
+            <g class="login-bot-pupil" data-cx="52" data-cy="22">
+              <circle cx="0" cy="0" r="2" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
+        <div class="login-card">
+        <a href="/" class="login-logo" aria-label="Back to AIDU home">
+          <img src="/logo-a.png" alt="AIDU" width="64" height="48" />
+        </a>
+        <span class="section-tag">Staff Access</span>
+        <h1>Staff Login</h1>
+        <p class="login-subtitle">Sign in to access the AIDU staff area.</p>
+
+        <form class="login-form" id="staff-login-form">
+          <div class="form-group">
+            <label for="staff-email">Email</label>
+            <input
+              type="email"
+              id="staff-email"
+              name="email"
+              placeholder="AiDu@info.org"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="staff-password">Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="staff-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                id="staff-password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="password-toggle-icon password-toggle-icon--show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="password-toggle-icon password-toggle-icon--hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 3l18 18"/>
+                  <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+                  <path d="M9.9 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a18.2 18.2 0 01-4.9 5.9"/>
+                  <path d="M6.1 6.1A18.2 18.2 0 002 12s3.5 7 10 7a10.8 10.8 0 004.1-.8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <label class="login-remember">
+            <input type="checkbox" id="staff-remember" name="remember" />
+            <span class="login-remember-box"></span>
+            <span>Save login info</span>
+          </label>
+          <button type="button" class="login-forgot" id="staff-forgot-password">
+            Forgot password?
+          </button>
+          <p class="login-message login-error" id="staff-login-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-submit login-submit">
+            Sign In
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <a href="/" class="login-back">← Back to website</a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/login.js"></script>
+  </body>
+</html>

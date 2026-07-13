@@ -1,0 +1,47 @@
+[
+  {
+    "id": "riverside-apartment",
+    "status": "FOR SALE",
+    "price": 285000,
+    "priceFormatted": "£285,000",
+    "title": "Modern riverside apartment",
+    "location": "Salford Quays",
+    "postcode": "M50",
+    "description": "Contemporary second-floor apartment with balcony views and secure parking.",
+    "type": "Flat",
+    "beds": 2,
+    "baths": 2,
+    "image": "/properties/riverside-apartment.jpg",
+    "imageAlt": "Bright living room in a modern riverside apartment overlooking the water"
+  },
+  {
+    "id": "victorian-terrace",
+    "status": "FOR SALE",
+    "price": 325000,
+    "priceFormatted": "£325,000",
+    "title": "Victorian terrace with garden",
+    "location": "Didsbury, Manchester",
+    "postcode": "M20",
+    "description": "Characterful three-bedroom home with original features and a south-facing garden.",
+    "type": "House",
+    "beds": 3,
+    "baths": 2,
+    "image": "/properties/victorian-terrace.jpg",
+    "imageAlt": "Victorian terraced house with a sunny rear garden"
+  },
+  {
+    "id": "shoreditch-loft",
+    "status": "FOR SALE",
+    "price": 475000,
+    "priceFormatted": "£475,000",
+    "title": "Warehouse loft near Columbia Road",
+    "location": "Shoreditch, London",
+    "postcode": "E2",
+    "description": "Stylish open-plan loft in a converted warehouse with exposed brick, a mezzanine bedroom, and a five-minute walk to Columbia Road Flower Market.",
+    "type": "Flat",
+    "beds": 2,
+    "baths": 1,
+    "image": "/properties/shoreditch-loft.jpg",
+    "imageAlt": "Open-plan Shoreditch loft with exposed brick walls and industrial windows"
+  }
+]

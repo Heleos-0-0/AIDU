@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Explore websites AIDU has built for businesses — custom design, development, and real results."
+    />
+    <meta property="og:title" content="Our Work — AIDU" />
+    <meta property="og:description" content="Real projects, real results — see the websites we've crafted for businesses like yours." />
+    <meta property="og:type" content="website" />
+    <title>Our Work — AIDU</title>
+    <link rel="icon" type="image/png" href="/logo-a.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="work-page">
+    <a href="#page-hero" class="skip-link">Skip to content</a>
+    <div class="work-page-bg" aria-hidden="true">
+      <div class="work-page-grid"></div>
+      <div class="work-page-glow"></div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="/" class="nav-logo" aria-label="Back to home">
+          <img src="/logo-a.png" alt="AIDU" class="logo-img logo-img--nav-a" width="64" height="48" />
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/our-work.html" class="nav-active">Our Work</a></li>
+          <li><a href="/#contact" class="nav-cta">Get in Touch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="work-page-main">
+      <section class="page-hero" id="page-hero">
+        <div class="page-hero-bg" aria-hidden="true"></div>
+        <div class="container page-hero-content">
+          <span class="section-tag">Our Work</span>
+          <h1>Sites we've built for businesses like <span class="text-accent">yours</span></h1>
+          <p>
+            Real projects, real results — explore the websites we've crafted to help
+            companies establish a powerful online presence.
+          </p>
+        </div>
+      </section>
+
+      <section class="work work-page-section" id="work">
+        <div class="container">
+          <div id="work-status" class="work-status" hidden></div>
+          <div class="work-grid" id="work-grid" data-work-grid data-work-limit="0" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="work-page-cta">
+        <div class="container">
+          <div class="work-page-cta-card">
+            <h2>Want a website like these?</h2>
+            <p>Tell us about your project and we'll craft something tailored to your brand.</p>
+            <a href="/#contact" class="btn btn-primary">
+              Start Your Project
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="/logo.png" alt="AIDU" class="logo-img logo-img--footer" width="160" height="53" />
+            <p>Building websites that help businesses thrive online.</p>
+            <a href="/login.html" class="footer-staff-login">Staff Login</a>
+          </div>
+          <div class="footer-columns">
+            <div class="footer-col">
+              <h4>Navigate</h4>
+              <a href="/services.html">Services</a>
+              <a href="/#process">Process</a>
+              <a href="/our-work.html">Our Work</a>
+              <a href="/#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+              <h4>Get in touch</h4>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=AiDu%40info.org" class="gmail-compose-link" target="_blank" rel="noopener noreferrer">AiDu@info.org</a>
+              <a href="/#contact">Free consultation</a>
+              <span class="footer-note">Support 12pm–6pm daily</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; 2026 AIDU. All rights reserved.</p>
+          <p class="footer-tagline">Designed & built in the UK</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
